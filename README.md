@@ -1,4 +1,4 @@
-# PF React — Gestor de Tareas (Entrega 1)
+# PF React — Gestor de Tareas (Entrega 1 - v1.0.0)
 
 ## 📌 Descripción
 
@@ -63,3 +63,5 @@ main.jsx
 - Conectar con la API `https://api-tareas-bm.vercel.app/api/tareas`.
 - Reemplazar el placeholder por listado real de tareas.
 - Avanzar en responsividad y manejo de errores.
+
+Autor: Oviedo Diego
