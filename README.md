@@ -1,67 +1,120 @@
-# PF React — Gestor de Tareas (Entrega 1 - v1.0.0)
+# PF React — Gestor de Tareas (Entrega 2 - v2.0.0)
 
-## 📌 Descripción
+> **Estado:** Segunda entrega (parcial) — 40% de avance  
+> **Tema:** App de tareas con **Context API**, **Rutas completas** y **Mockups locales** (sin `.env`, sin `fetch`)  
+> **UI:** Material UI (MUI) con base responsiva
 
-Primera entrega del Proyecto Final de React.  
-El objetivo es dejar lista la **estructura básica** del proyecto, con **primeros componentes**, **barra de navegación**, **rutas iniciales**, y la **configuración de librerías** que se van a usar.
+---
 
-## 🚀 Tecnologías utilizadas
+## 🎯 Objetivo de la entrega (consigna oficial)
 
-- **React 18 + Vite** — para la base del proyecto.
-- **React Router DOM v6** — para el enrutamiento.
-- **Material UI (MUI)** — para la interfaz de usuario y estilos responsivos.
-- **Node.js / npm** — gestor de dependencias y scripts.
+- **Integración de Context API** para manejar estado global.
+- **Implementación de rutas completas** con `react-router-dom`.
+- **Implementación del mockup de la API** (solo datos locales; NO se usa `.env` ni llamadas `fetch`).
+- **Avances en responsividad** (no obligatorio, suma puntos).
 
-## 📂 Estructura actual
+> Nota de consigna: Para esta cursada, **NO** se aceptan variables de entorno ni Fetch/axios en esta entrega intermedia.  
+> Se trabaja **100% con mockups locales**.
 
-src/
-components/
-Layout.jsx
-pages/
-Home.jsx
-TasksPlaceholder.jsx
-About.jsx
-NotFound.jsx
-routes/
-Router.jsx
-App.jsx
-main.jsx
+---
 
-- `Layout.jsx`: Barra de navegación con Material UI.
-- `Home.jsx`: Pantalla de inicio.
-- `TasksPlaceholder.jsx`: Placeholder para el listado de tareas.
-- `About.jsx`: Pantalla de descripción.
-- `NotFound.jsx`: Página 404.
-- `Router.jsx`: Rutas iniciales configuradas.
-- `App.jsx` y `main.jsx`: montaje principal.
+## 🧱 Stack & librerías
 
-## ⚙️ Configuración inicial
+- **React 18 + Vite**
+- **React Router DOM v6**
+- **Material UI (MUI)**
+- **Context API + Hooks personalizados**
 
-- Se eliminaron archivos innecesarios del template de Vite (`src/assets/`, `App.css`, logos).
-- Se creó archivo **.env** para la URL de la API (a usar en entregas siguientes):
-  ```env
-  VITE_API_URL=https://api-tareas-bm.vercel.app/api
-  ```
-- Se configuró **.gitignore**:
-  ```
-  node_modules/
-  dist/
-  .env
-  ```
+---
 
-## ✅ Avance cumplido
+## 🗂️ Estructura del proyecto (resumen)
 
-- Proyecto inicializado con Vite.
-- Librerías instaladas (React Router DOM, MUI).
-- Barra de navegación implementada.
-- Rutas iniciales: `/` (Home), `/tareas` (placeholder), `/acerca`, y `*` (404).
-- Proyecto listo para comenzar con Context API y consumo de API en la segunda entrega.
+- **`TaskContext.jsx`**: estado global (`tasks`, `taskSelected`, `loading`) + acciones (p. ej., `toggleComplete`).  
+  Simula carga con `setTimeout` y **lee de `mockup/`**.
+- **`useTasksSelected.js`**: hook para obtener/gestionar el detalle por `:id`.
+- **`TaskList / TaskDetail / TaskSearch / TaskNew`**: vistas principales.
+- **`Navbar + MenuDrawer`**: navegación (como en la referencia de “libros” de clase).
 
-## 📅 Próximos pasos (Entrega 2)
+---
 
-- Implementar Context API para el manejo global de tareas.
-- Conectar con la API `https://api-tareas-bm.vercel.app/api/tareas`.
-- Reemplazar el placeholder por listado real de tareas.
-- Avanzar en responsividad y manejo de errores.
+## 🔌 Mockup de API (referencia)
 
-Autor: Oviedo Diego
+> Se replica localmente la estructura de `https://api-tareas-bm.vercel.app/api/tareas`, **pero no se llama a la red**.
+
+Ejemplo (`src/mockup/getTasksMockups.js`):
+
+```js
+export const getTasksMockups = [
+  {
+    _id: "67191238ff786418d90ce804",
+    titulo: "Estudiar apis",
+    descripcion: "Estudiar crud",
+    fechaLimite: "2024-10-15T00:00:00.000Z",
+    completada: false,
+    prioridad: "alta",
+    etiquetas: ["curso", "node"],
+    __v: 0
+  }
+
+]
+
+--------------------------------------------------------
+##🧭 Rutas
+
+/ → Home
+
+/tareas → Listado (grid responsivo)
+
+/tareas/:id → Detalle (usa useTasksSelected)
+
+/tareas/buscar → Buscador en memoria
+
+/tareas/nueva → Formulario mock (agrega en memoria)
+
+* → 404
+--------------------------------------------------------
+
+##🧠 Context API (detalle)
+
+Carga inicial fake con setTimeout(…, 500) desde getTasksMockups.
+
+tasks: array global de tareas.
+
+taskSelected: tarea activa para detalle / modales.
+
+toggleComplete(id): muta completada en memoria.
+
+Sin persistencia (acorde a consigna); para la entrega final se puede integrar backend real o storage local si lo permiten.
+
+--------------------------------------------------------
+
+##📱 Responsividad
+
+MUI Grid (xs / sm / md / lg) para tarjetas.
+
+Container + Typography para jerarquía visual.
+
+Reset mínimo en styles/globals.css.
+
+---------------------------------------------------------
+##🧠Cómo correr el proyecto:
+
+npm install
+
+npm run dev
+
+---------------------------------------------------------
+
+##🛣️ Próximos pasos (para la Entrega Final Version 3.0.0)
+
+Contenido esperado:
+
+Aplicación completamente funcional, responsiva y bien estructurada.
+
+Implementación de alertas con colores diferenciados.
+
+Todo el código limpio, bien documentado y organizado.
+
+
+--------------------------------------------------------
+```
