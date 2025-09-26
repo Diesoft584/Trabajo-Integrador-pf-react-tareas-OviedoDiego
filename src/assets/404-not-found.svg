@@ -1,0 +1,52 @@
+<svg width="960" height="540" viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="404 - Página no encontrada">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="#101010"></stop>
+      <stop offset="100%" stop-color="#000000"></stop>
+    </radialGradient>
+
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="6" result="blur"></feGaussianBlur>
+      <feMerge>
+        <feMergeNode in="blur"></feMergeNode>
+        <feMergeNode in="blur"></feMergeNode>
+        <feMergeNode in="blur"></feMergeNode>
+        <feMergeNode in="SourceGraphic"></feMergeNode>
+      </feMerge>
+    </filter>
+
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6ee7ff"></stop>
+      <stop offset="100%" stop-color="#7c3aed"></stop>
+    </linearGradient>
+  </defs>
+
+  <!-- Fondo -->
+  <rect width="960" height="540" fill="url(#bg)"></rect>
+
+  <!-- Orbes decorativos -->
+  <circle cx="130" cy="90" r="6" fill="#6ee7ff" opacity="0.6"></circle>
+  <circle cx="840" cy="120" r="4" fill="#7c3aed" opacity="0.6"></circle>
+  <circle cx="780" cy="430" r="5" fill="#6ee7ff" opacity="0.5"></circle>
+  <circle cx="190" cy="430" r="3" fill="#7c3aed" opacity="0.5"></circle>
+
+  <!-- 404 -->
+  <g filter="url(#glow)">
+    <text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial" font-size="180" font-weight="800" fill="url(#accent)" letter-spacing="4">
+      404
+    </text>
+  </g>
+
+  <!-- Línea divisoria -->
+  <rect x="280" y="300" width="400" height="2" fill="url(#accent)" opacity="0.6"></rect>
+
+  <!-- Texto principal -->
+  <text x="50%" y="344" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial" font-size="28" font-weight="700" fill="#e5e7eb">
+    Página no encontrada
+  </text>
+
+  <!-- Texto secundario -->
+  <text x="50%" y="380" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial" font-size="16" fill="#9ca3af">
+    Quizá el enlace cambió o la ruta no existe.
+  </text>
+</svg>

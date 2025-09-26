@@ -1,120 +1,88 @@
-# PF React — Gestor de Tareas (Entrega 2 - v2.0.0)
+📌 Gestor de Tareas (Mockup) - (Entrega Final 3 - Version 3.0.0)
 
-> **Estado:** Segunda entrega (parcial) — 40% de avance  
-> **Tema:** App de tareas con **Context API**, **Rutas completas** y **Mockups locales** (sin `.env`, sin `fetch`)  
-> **UI:** Material UI (MUI) con base responsiva
+Aplicación web desarrollada en React + Vite + Material UI (MUI) como entrega final del proyecto integrador.
+El sistema permite gestionar tareas con creación, edición, búsqueda, filtros, alertas y persistencia en localStorage.
 
----
+🎯 Objetivo de la entrega final
 
-## 🎯 Objetivo de la entrega (consigna oficial)
+✅ Tener el 100% del trabajo completo y funcional
 
-- **Integración de Context API** para manejar estado global.
-- **Implementación de rutas completas** con `react-router-dom`.
-- **Implementación del mockup de la API** (solo datos locales; NO se usa `.env` ni llamadas `fetch`).
-- **Avances en responsividad** (no obligatorio, suma puntos).
+✅ Aplicación responsiva y bien estructurada
 
-> Nota de consigna: Para esta cursada, **NO** se aceptan variables de entorno ni Fetch/axios en esta entrega intermedia.  
-> Se trabaja **100% con mockups locales**.
+✅ Implementación de alertas diferenciadas por colores
 
----
+✅ Código limpio, documentado y organizado
 
-## 🧱 Stack & librerías
+🚀 Funcionalidades principales
 
-- **React 18 + Vite**
-- **React Router DOM v6**
-- **Material UI (MUI)**
-- **Context API + Hooks personalizados**
+📋 Listado de tareas con filtros:
 
----
+Por estado: todas / pendientes / completadas
 
-## 🗂️ Estructura del proyecto (resumen)
+Por prioridad: baja / media / alta
 
-- **`TaskContext.jsx`**: estado global (`tasks`, `taskSelected`, `loading`) + acciones (p. ej., `toggleComplete`).  
-  Simula carga con `setTimeout` y **lee de `mockup/`**.
-- **`useTasksSelected.js`**: hook para obtener/gestionar el detalle por `:id`.
-- **`TaskList / TaskDetail / TaskSearch / TaskNew`**: vistas principales.
-- **`Navbar + MenuDrawer`**: navegación (como en la referencia de “libros” de clase).
+Búsqueda por título o descripción
 
----
+➕ Crear nuevas tareas con título, descripción, prioridad, fecha límite y etiquetas.
 
-## 🔌 Mockup de API (referencia)
+✏️ Editar tarea existente directamente desde el detalle.
 
-> Se replica localmente la estructura de `https://api-tareas-bm.vercel.app/api/tareas`, **pero no se llama a la red**.
+✅ Marcar tarea como completada o volver a pendiente.
 
-Ejemplo (`src/mockup/getTasksMockups.js`):
+❌ Eliminar tarea con confirmación de seguridad.
 
-```js
-export const getTasksMockups = [
-  {
-    _id: "67191238ff786418d90ce804",
-    titulo: "Estudiar apis",
-    descripcion: "Estudiar crud",
-    fechaLimite: "2024-10-15T00:00:00.000Z",
-    completada: false,
-    prioridad: "alta",
-    etiquetas: ["curso", "node"],
-    __v: 0
-  }
+🔔 Alertas con colores (success, error, warning, info).
 
-]
+💾 Persistencia local usando localStorage con opción de restaurar demo.
 
---------------------------------------------------------
-##🧭 Rutas
+🎨 Tema oscuro (dark mode) adaptado para accesibilidad.
 
-/ → Home
+⚛️ Página de inicio con logo de React girando.
 
-/tareas → Listado (grid responsivo)
+🚫 Página 404 personalizada con ilustración SVG.
 
-/tareas/:id → Detalle (usa useTasksSelected)
+🛠️ Tecnologías utilizadas
 
-/tareas/buscar → Buscador en memoria
+React (Vite) ⚡
 
-/tareas/nueva → Formulario mock (agrega en memoria)
+React Router DOM → Navegación entre páginas
 
-* → 404
---------------------------------------------------------
+Material UI (MUI) → Componentes y estilo responsivo
 
-##🧠 Context API (detalle)
+Context API + Hooks personalizados → Manejo de estado global
 
-Carga inicial fake con setTimeout(…, 500) desde getTasksMockups.
+localStorage → Persistencia de datos en el navegador
 
-tasks: array global de tareas.
+📷 Capturas
+🏠 Página de inicio
 
-taskSelected: tarea activa para detalle / modales.
+Logo de React girando + acceso al listado.
 
-toggleComplete(id): muta completada en memoria.
+📋 Listado de tareas
 
-Sin persistencia (acorde a consigna); para la entrega final se puede integrar backend real o storage local si lo permiten.
+Filtros por estado y prioridad, búsqueda rápida, botón para agregar.
 
---------------------------------------------------------
+📝 Detalle de tarea
 
-##📱 Responsividad
+Formulario editable con opciones de guardar, marcar como completada o eliminar.
 
-MUI Grid (xs / sm / md / lg) para tarjetas.
+🔎 Búsqueda
 
-Container + Typography para jerarquía visual.
+Filtrado instantáneo por texto.
 
-Reset mínimo en styles/globals.css.
+🚫 Página 404
 
----------------------------------------------------------
-##🧠Cómo correr el proyecto:
+Imagen SVG personalizada para rutas no encontradas.
+
+📦 Instalación y uso
+
+Instalar dependencias:
 
 npm install
 
+Ejecutar en modo desarrollo:
+
 npm run dev
 
----------------------------------------------------------
-
-##🛣️ Próximos pasos (para la Entrega Final Version 3.0.0)
-
-Contenido esperado:
-
-Aplicación completamente funcional, responsiva y bien estructurada.
-
-Implementación de alertas con colores diferenciados.
-
-Todo el código limpio, bien documentado y organizado.
-
-
---------------------------------------------------------
-```
+👨‍💻 Autor:
+Oviedo Diego ✨

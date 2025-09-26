@@ -1,17 +1,21 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo } from "react";
 import { useParams } from "react-router-dom";
 import { useTasks } from "../context/TaskContext";
-import { taskSelectedMockup } from "../mockup/taskSelectedMockup";
 
 export function useTasksSelected() {
   const { id } = useParams();
-  const { tasks, taskSelected, setTaskSelected } = useTasks();
-  const [open, setOpen] = useState(false);
+  const { tasks, setTaskSelected, loading } = useTasks();
+
+  const selected = useMemo(
+    () => tasks.find((t) => t._id === id) || null,
+    [tasks, id]
+  );
 
   useEffect(() => {
-    const found = tasks.find((t) => t._id === id);
-    setTaskSelected(found || taskSelectedMockup);
-  }, [id, tasks, setTaskSelected]);
+    setTaskSelected(selected);
+  }, [selected, setTaskSelected]);
 
-  return { id, taskSelected, open, setOpen };
+  const resolved = !loading;
+
+  return { taskSelected: selected, id, loading, resolved };
 }
